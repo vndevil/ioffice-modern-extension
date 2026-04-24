@@ -213,6 +213,87 @@
     });
   };
 
+  const enhanceTaskGrids = () => {
+    document.querySelectorAll("table.tree-unit-emp, table#dt_basic_test").forEach((table) => {
+      table.classList.add("vndevil-task-grid");
+
+      table.querySelectorAll("thead th").forEach((headerCell) => {
+        const sortIcon = headerCell.querySelector(".fa");
+        if (sortIcon) {
+          sortIcon.classList.add("vndevil-sort-icon");
+        }
+      });
+
+      table.querySelectorAll("tbody tr").forEach((row) => {
+        const cells = Array.from(row.children);
+        if (!cells.length) {
+          return;
+        }
+
+        row.classList.toggle("vndevil-grid-unread", row.getAttribute("is_read") === "0" || row.style.fontWeight === "bold");
+
+        const statusIcon = row.querySelector("#divStatus .fa");
+        row.classList.toggle("vndevil-grid-done", Boolean(statusIcon?.classList.contains("text-green")));
+        row.classList.toggle("vndevil-grid-overdue", Boolean(statusIcon?.classList.contains("text-red")));
+
+        cells.forEach((cell, index) => {
+          cell.style.removeProperty("color");
+          cell.classList.remove(
+            "vndevil-grid-flag",
+            "vndevil-grid-leader",
+            "vndevil-grid-date",
+            "vndevil-grid-owner",
+            "vndevil-grid-task",
+            "vndevil-grid-role",
+            "vndevil-grid-status",
+            "vndevil-grid-review",
+            "vndevil-grid-actions"
+          );
+
+          if (index === 0) {
+            cell.classList.add("vndevil-grid-flag");
+          } else if (index === 1) {
+            cell.classList.add("vndevil-grid-leader");
+          } else if (index === 2 || index === 3) {
+            cell.classList.add("vndevil-grid-date");
+          } else if (index === 4) {
+            cell.classList.add("vndevil-grid-owner");
+          } else if (index === 5) {
+            cell.classList.add("vndevil-grid-task");
+          } else if (index === 7) {
+            cell.classList.add("vndevil-grid-role");
+          } else if (index === 8) {
+            cell.classList.add("vndevil-grid-status");
+          } else if (index === 9) {
+            cell.classList.add("vndevil-grid-review");
+          } else if (index === 10) {
+            cell.classList.add("vndevil-grid-actions");
+          }
+        });
+
+        const role = row.querySelector("#divVaitro");
+        if (role) {
+          role.classList.add("vndevil-grid-role-pill");
+        }
+
+        const review = row.querySelector("#divLanhDaoDanhGia");
+        if (review) {
+          review.classList.add("vndevil-grid-review-text");
+        }
+
+        const statusWrap = row.querySelector("#divStatus");
+        if (statusWrap) {
+          statusWrap.classList.add("vndevil-grid-status-wrap");
+        }
+
+        const remindButton = row.querySelector(".btn-info.btn-xs.info");
+        if (remindButton) {
+          remindButton.classList.add("vndevil-grid-remind-btn");
+        }
+      });
+    });
+  };
+
   const installMinifiedMenuHover = () => {
     const nav = document.querySelector("#left-panel.custom nav");
     if (!nav || nav.dataset[MINIFIED_MENU_HOVER_BOUND] === "1") {
@@ -276,6 +357,7 @@
     installMinifiedMenuHover();
 
     fixFilterLayout();
+    enhanceTaskGrids();
   };
 
   const scheduleRefresh = () => {
