@@ -1,0 +1,12 @@
+{
+  "name": "ioffice-modern-extension",
+  "version": "1.0.0",
+  "description": "Extension nay inject CSS/JS vao `https://ioffice.div.gov.vn/*` de doi giao dien iOffice ma khong sua truc tiep file goc.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "content.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
