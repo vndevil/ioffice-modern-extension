@@ -97,7 +97,6 @@ html.ioffice-vndevil-skin body {
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   font-size: 13px !important;
   letter-spacing: 0 !important;
-  text-rendering: optimizeLegibility;
 }
 
 html.ioffice-vndevil-skin body {
@@ -179,7 +178,12 @@ html.ioffice-vndevil-skin ::-webkit-scrollbar-thumb:hover {
   padding: 5px 30px 5px 10px !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   border-radius: 6px !important;
-  background: rgba(15, 23, 42, 0.34) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: rgba(15, 23, 42, 0.34) !important;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
   color: #fff !important;
   box-shadow: none !important;
   font-size: 12px !important;
@@ -210,7 +214,6 @@ html.ioffice-vndevil-skin #vndevil-header-info {
   border-radius: 10px !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)) !important;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18) !important;
-  backdrop-filter: blur(10px) !important;
   color: #f8fbff !important;
   white-space: nowrap !important;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
@@ -1207,12 +1210,6 @@ html.ioffice-vndevil-skin table.vndevil-task-grid tbody td a {
   cursor: pointer !important;
 }
 
-html.ioffice-vndevil-skin table.vndevil-task-grid .vndevil-sort-icon {
-  float: none !important;
-  margin: 0 0 0 8px !important;
-  vertical-align: middle !important;
-}
-
 /* Modals and overlays */
 html.ioffice-vndevil-skin .modal-content {
   border: 0 !important;
@@ -1371,7 +1368,7 @@ html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin #vndevil-theme-switcher {
 
 html.ioffice-vndevil-skin.ioffice-dark-skin #vndevil-theme-switcher select,
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin #vndevil-theme-switcher select {
-  background: rgba(14, 19, 35, 0.84) !important;
+  background-color: rgba(14, 19, 35, 0.84) !important;
   border-color: rgba(103, 122, 168, 0.24) !important;
 }
 
@@ -1721,31 +1718,6 @@ html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table-content {
   border-color: #31405f !important;
 }
 
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid thead > tr > th {
-  background: linear-gradient(180deg, #1a2340 0%, #141d35 100%) !important;
-  color: #ffe08a !important;
-  border-right: 1px solid rgba(86, 106, 152, 0.4) !important;
-  border-bottom: 1px solid #334766 !important;
-  padding: 13px 12px !important;
-  font-size: 13px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid thead > tr > th:last-child {
-  border-right: 0 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .vndevil-sort-icon {
-  color: #ffd86b !important;
-  opacity: 0.9 !important;
-}
-
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table > thead > tr > th,
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table > tbody > tr > td,
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table > tbody > tr > th,
@@ -1766,110 +1738,6 @@ html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table-result td,
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .table > tbody > tr > td {
   border-right: 1px solid rgba(63, 81, 122, 0.5) !important;
   border-bottom: 1px solid rgba(63, 81, 122, 0.5) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td {
-  padding: 15px 12px !important;
-  background: rgba(13, 18, 34, 0.98) !important;
-  color: #d8e3f8 !important;
-  line-height: 1.55 !important;
-  transition: background-color 0.16s ease, color 0.16s ease !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:nth-child(even) td {
-  background: rgba(17, 24, 44, 0.98) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:hover td {
-  background: rgba(247, 181, 0, 0.08) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-unread td {
-  background: linear-gradient(180deg, rgba(20, 30, 54, 0.98), rgba(13, 18, 34, 0.98)) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-unread td:first-child {
-  box-shadow: inset 3px 0 0 #f7b500 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-flag {
-  text-align: center !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-flag .fa {
-  color: #f7b500 !important;
-  font-size: 16px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-leader,
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-review {
-  color: #7fc0ff !important;
-  font-weight: 700 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-owner {
-  color: #b7c7e6 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-task {
-  color: #dfe8ff !important;
-  font-weight: 600 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid td.vndevil-grid-date {
-  color: #f4c38b !important;
-  font-variant-numeric: tabular-nums !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .vndevil-grid-role-pill {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 32px !important;
-  padding: 6px 12px !important;
-  border: 1px solid rgba(247, 181, 0, 0.24) !important;
-  border-radius: 999px !important;
-  background: rgba(247, 181, 0, 0.10) !important;
-  color: #ffe08a !important;
-  font-weight: 700 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .vndevil-grid-status-wrap {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 16px !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(90, 108, 152, 0.26) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .vndevil-grid-status-wrap .fa {
-  font-size: 28px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-done .vndevil-grid-status-wrap {
-  background: rgba(34, 197, 94, 0.12) !important;
-  border-color: rgba(34, 197, 94, 0.24) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-overdue .vndevil-grid-status-wrap {
-  background: rgba(251, 113, 133, 0.12) !important;
-  border-color: rgba(251, 113, 133, 0.24) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .vndevil-grid-remind-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  min-height: 28px !important;
-  padding: 4px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(59, 130, 246, 0.18) !important;
-  border: 1px solid rgba(96, 165, 250, 0.24) !important;
-  color: #dbeafe !important;
-  font-weight: 700 !important;
-  box-shadow: none !important;
 }
 
 html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.dataTable tbody tr:hover,
@@ -2191,31 +2059,6 @@ html.ioffice-vndevil-skin.ioffice-dark-skin .table-content {
   border-color: #31405f !important;
 }
 
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid thead > tr > th {
-  background: linear-gradient(180deg, #1a2340 0%, #141d35 100%) !important;
-  color: #ffe08a !important;
-  border-right: 1px solid rgba(86, 106, 152, 0.4) !important;
-  border-bottom: 1px solid #334766 !important;
-  padding: 13px 12px !important;
-  font-size: 13px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid thead > tr > th:last-child {
-  border-right: 0 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .vndevil-sort-icon {
-  color: #ffd86b !important;
-  opacity: 0.9 !important;
-}
-
 html.ioffice-vndevil-skin.ioffice-dark-skin .table > thead > tr > th,
 html.ioffice-vndevil-skin.ioffice-dark-skin .table > tbody > tr > td,
 html.ioffice-vndevil-skin.ioffice-dark-skin .table > tbody > tr > th,
@@ -2236,110 +2079,6 @@ html.ioffice-vndevil-skin.ioffice-dark-skin .table-result td,
 html.ioffice-vndevil-skin.ioffice-dark-skin .table > tbody > tr > td {
   border-right: 1px solid rgba(67, 84, 123, 0.5) !important;
   border-bottom: 1px solid rgba(67, 84, 123, 0.5) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td {
-  padding: 15px 12px !important;
-  background: rgba(12, 17, 32, 0.98) !important;
-  color: #d8e3f8 !important;
-  line-height: 1.55 !important;
-  transition: background-color 0.16s ease, color 0.16s ease !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:nth-child(even) td {
-  background: rgba(16, 23, 42, 0.98) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:hover td {
-  background: rgba(247, 181, 0, 0.08) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-unread td {
-  background: linear-gradient(180deg, rgba(20, 30, 54, 0.98), rgba(12, 17, 32, 0.98)) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-unread td:first-child {
-  box-shadow: inset 3px 0 0 #f7b500 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-flag {
-  text-align: center !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-flag .fa {
-  color: #f7b500 !important;
-  font-size: 16px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-leader,
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-review {
-  color: #7fc0ff !important;
-  font-weight: 700 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-owner {
-  color: #b7c7e6 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-task {
-  color: #dfe8ff !important;
-  font-weight: 600 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid td.vndevil-grid-date {
-  color: #f4c38b !important;
-  font-variant-numeric: tabular-nums !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .vndevil-grid-role-pill {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 32px !important;
-  padding: 6px 12px !important;
-  border: 1px solid rgba(247, 181, 0, 0.24) !important;
-  border-radius: 999px !important;
-  background: rgba(247, 181, 0, 0.10) !important;
-  color: #ffe08a !important;
-  font-weight: 700 !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .vndevil-grid-status-wrap {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 16px !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(90, 108, 152, 0.26) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .vndevil-grid-status-wrap .fa {
-  font-size: 28px !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-done .vndevil-grid-status-wrap {
-  background: rgba(34, 197, 94, 0.12) !important;
-  border-color: rgba(34, 197, 94, 0.24) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr.vndevil-grid-overdue .vndevil-grid-status-wrap {
-  background: rgba(251, 113, 133, 0.12) !important;
-  border-color: rgba(251, 113, 133, 0.24) !important;
-}
-
-html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .vndevil-grid-remind-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  min-height: 28px !important;
-  padding: 4px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(59, 130, 246, 0.18) !important;
-  border: 1px solid rgba(96, 165, 250, 0.24) !important;
-  color: #dbeafe !important;
-  font-weight: 700 !important;
-  box-shadow: none !important;
 }
 
 html.ioffice-vndevil-skin.ioffice-dark-skin table.dataTable tbody tr:hover,
@@ -2482,6 +2221,283 @@ html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin .qlcv-box-note .badge {
   border: 1px solid rgba(247, 181, 0, 0.22) !important;
 }
 
+/* ===================================================================== *
+ * Task grid — pure CSS, no per-row JavaScript.
+ * Columns via nth-child, row states via [is_read] / inline bold / :has().
+ * Column map: 1 flag | 2 leader | 3-4 dates | 5 owner | 6 task
+ *             | 8 role | 9 status | 10 review | 11 actions
+ * ===================================================================== */
+
+html.ioffice-vndevil-skin table.vndevil-task-grid {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+/* Sticky column headers for long lists */
+html.ioffice-vndevil-skin .table-bt table thead th,
+html.ioffice-vndevil-skin .table-content table thead th,
+html.ioffice-vndevil-skin table.vndevil-task-grid thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid thead th .fa {
+  float: none !important;
+  margin: 0 0 0 8px !important;
+  vertical-align: middle !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td {
+  padding: 12px 10px !important;
+  line-height: 1.55 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(1) {
+  text-align: center !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(1) .fa {
+  color: var(--io-warning) !important;
+  font-size: 16px !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(2),
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(10) {
+  color: var(--io-primary) !important;
+  font-weight: 700 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(3),
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(4) {
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody td:nth-child(6) {
+  font-weight: 600 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr:hover > td {
+  background: var(--io-primary-soft) !important;
+}
+
+/* Unread rows: accent bar + tinted background */
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[is_read="0"] > td,
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td,
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td {
+  background: #fff9e6 !important;
+  font-weight: 600 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[is_read="0"] > td:first-child,
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td:first-child,
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td:first-child {
+  box-shadow: inset 3px 0 0 var(--io-warning) !important;
+}
+
+/* Role pill / status chip / remind button (ids reused per row by iOffice) */
+html.ioffice-vndevil-skin table.vndevil-task-grid #divVaitro {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 30px !important;
+  padding: 5px 12px !important;
+  border: 1px solid rgba(23, 75, 132, 0.24) !important;
+  border-radius: 999px !important;
+  background: var(--io-primary-soft) !important;
+  color: var(--io-primary-strong) !important;
+  font-weight: 700 !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid #divStatus {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1px solid var(--io-line) !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid #divStatus .fa {
+  font-size: 24px !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-green) #divStatus {
+  background: rgba(34, 197, 94, 0.10) !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-red) #divStatus {
+  background: rgba(212, 61, 61, 0.08) !important;
+  border-color: rgba(212, 61, 61, 0.26) !important;
+}
+
+html.ioffice-vndevil-skin table.vndevil-task-grid .btn-info.btn-xs.info {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(44, 123, 229, 0.12) !important;
+  border: 1px solid rgba(44, 123, 229, 0.30) !important;
+  color: #1e5f9c !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* Dark palettes (shared by both dark skins) */
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid thead > tr > th,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid thead > tr > th {
+  background: linear-gradient(180deg, #1a2340 0%, #141d35 100%) !important;
+  color: #ffe08a !important;
+  border-right: 1px solid rgba(86, 106, 152, 0.4) !important;
+  border-bottom: 1px solid #334766 !important;
+  padding: 13px 12px !important;
+  font-size: 13px !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid thead > tr > th:last-child,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid thead > tr > th:last-child {
+  border-right: 0 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid thead th .fa,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid thead th .fa {
+  color: #ffd86b !important;
+  opacity: 0.9 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td {
+  padding: 15px 12px !important;
+  background: rgba(12, 17, 32, 0.98) !important;
+  color: #d8e3f8 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:nth-child(even) > td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:nth-child(even) > td {
+  background: rgba(16, 23, 42, 0.98) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:hover > td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:hover > td {
+  background: rgba(247, 181, 0, 0.08) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[is_read="0"] > td,
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td,
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[is_read="0"] > td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td {
+  background: linear-gradient(180deg, rgba(20, 30, 54, 0.98), rgba(12, 17, 32, 0.98)) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[is_read="0"] > td:first-child,
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td:first-child,
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td:first-child,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[is_read="0"] > td:first-child,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight: bold"] > td:first-child,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr[style*="font-weight:bold"] > td:first-child {
+  box-shadow: inset 3px 0 0 #f7b500 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(1) .fa,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(1) .fa {
+  color: #f7b500 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(2),
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(10),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(2),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(10) {
+  color: #7fc0ff !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(3),
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(4),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(3),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(4) {
+  color: #f4c38b !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(5),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(5) {
+  color: #b7c7e6 !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody td:nth-child(6),
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody td:nth-child(6) {
+  color: #dfe8ff !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid #divVaitro,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid #divVaitro {
+  border-color: rgba(247, 181, 0, 0.24) !important;
+  background: rgba(247, 181, 0, 0.10) !important;
+  color: #ffe08a !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid #divStatus,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid #divStatus {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(90, 108, 152, 0.26) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid #divStatus .fa,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid #divStatus .fa {
+  font-size: 28px !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-green) #divStatus,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-green) #divStatus {
+  background: rgba(34, 197, 94, 0.12) !important;
+  border-color: rgba(34, 197, 94, 0.24) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-red) #divStatus,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid tbody tr:has(#divStatus .fa.text-red) #divStatus {
+  background: rgba(251, 113, 133, 0.12) !important;
+  border-color: rgba(251, 113, 133, 0.24) !important;
+}
+
+html.ioffice-vndevil-skin.ioffice-dark-skin table.vndevil-task-grid .btn-info.btn-xs.info,
+html.ioffice-vndevil-skin.ioffice-tailwind-dark-skin table.vndevil-task-grid .btn-info.btn-xs.info {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+  color: #dbeafe !important;
+}
+
+/* ------------------------- Accessibility ------------------------- */
+
+html.ioffice-vndevil-skin a:focus-visible,
+html.ioffice-vndevil-skin button:focus-visible,
+html.ioffice-vndevil-skin select:focus-visible,
+html.ioffice-vndevil-skin input:focus-visible,
+html.ioffice-vndevil-skin textarea:focus-visible,
+html.ioffice-vndevil-skin [tabindex]:focus-visible {
+  outline: 2px solid var(--io-accent) !important;
+  outline-offset: 1px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ioffice-vndevil-skin *,
+  html.ioffice-vndevil-skin *::before,
+  html.ioffice-vndevil-skin *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 /* SmartAdmin collapsed and hidden-menu states */
 html.ioffice-vndevil-skin .minified #left-panel.custom {
   width: 52px !important;
@@ -2489,11 +2505,6 @@ html.ioffice-vndevil-skin .minified #left-panel.custom {
 
 html.ioffice-vndevil-skin .minified #main.custom {
   width: calc(100% - 52px) !important;
-}
-
-html.ioffice-vndevil-skin .minified #left-panel.custom nav {
-  /* padding-left: 4px !important;
-  padding-right: 4px !important; */
 }
 
 html.ioffice-vndevil-skin .minified #left-panel.custom nav > ul > li > a {
@@ -2720,8 +2731,8 @@ html.ioffice-vndevil-skin .hidden-menu #main {
   }
 }
 
-.color_clk {
-    cursor: pointer;
-    font-size: 16px;
-    padding: 0 10px;
+html.ioffice-vndevil-skin .color_clk {
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 10px;
 }
