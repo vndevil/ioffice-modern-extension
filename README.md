@@ -29,3 +29,15 @@ Khi chon mot trong cac theme CNTH, footer `#divFooterSystemEof` se bi an. Lua ch
 ## Giay phep
 
 Ma nguon phat hanh theo giay phep ISC, xem tep `LICENSE`.
+
+## Changelog
+
+### 1.2.0 (2026-07-07) — Toi uu hieu nang cho may cau hinh thap
+
+- Sua vong lap MutationObserver: truoc day script go/gan lai class tren tung o cua bang cong viec moi frame (~60 lan/giay), chiem CPU lien tuc. Nay style bang duoc chuyen sang CSS thuan (`nth-child`, `[is_read]`, `:has()`), JS chi gan 1 class danh dau moi bang.
+- Observer chi nghe `childList` va bo qua mutation do chinh extension tao ra (dong ho, switcher).
+- Refresh duoc gop va chay luc trinh duyet ranh (`requestIdleCallback`) thay vi moi frame.
+- Dong ho tren header tu dung khi tab an (`visibilitychange`) — tab iOffice chay nen khong ton CPU.
+- Bo `backdrop-filter: blur` (nang GPU, repaint moi giay canh dong ho), bo `transition` tren moi `td`, bo `text-rendering: optimizeLegibility`.
+- Gop ~300 dong CSS trung lap giua 2 theme dark.
+- UI: header bang dinh khi cuon (sticky), theme sang co style bang cong viec ngang theme toi (pill vai tro, chip trang thai, danh dau dong chua doc), outline `:focus-visible`, ho tro `prefers-reduced-motion`, mui ten dropdown theme ve lai bang SVG.

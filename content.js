@@ -1,4 +1,6 @@
 (() => {
+  "use strict";
+
   const STORAGE_KEY = "vndevil-ioffice-theme";
 
   const THEMES = {
@@ -35,6 +37,13 @@
   const MINIFIED_MENU_OPEN_CLASS = "vndevil-menu-open";
   const MINIFIED_MENU_HOVER_BOUND = "vndevilMinifiedHoverBound";
 
+  // Every element the extension creates has an id starting with this prefix,
+  // so mutations coming from our own UI can be recognised and ignored.
+  const OWN_ID_SELECTOR = '[id^="vndevil-"]';
+
+  const GRID_TABLE_SELECTOR = "table.tree-unit-emp, table#dt_basic_test";
+  const GRID_MARKER_CLASS = "vndevil-task-grid";
+
   const isKnownTheme = (theme) => THEME_OPTIONS.some((option) => option.value === theme);
 
   const getSavedTheme = () => {
@@ -55,15 +64,14 @@
   };
 
   let currentTheme = getSavedTheme();
-  let scheduled = false;
+  let refreshQueued = false;
   let clockTimer = null;
 
-  const syncSelectValue = () => {
-    const select = document.getElementById(SELECT_ID);
-    if (select && select.value !== currentTheme) {
-      select.value = currentTheme;
-    }
-  };
+  /* ---------------------------------------------------------------- *
+   * Guarded DOM writes: never touch the DOM unless the value actually
+   * changes. No-op writes produce no mutation records, which keeps the
+   * MutationObserver quiet and prevents refresh feedback loops.
+   * ---------------------------------------------------------------- */
 
   const setClass = (element, className, shouldHaveClass) => {
     if (!element) {
@@ -74,6 +82,19 @@
       element.classList.add(className);
     } else if (!shouldHaveClass && element.classList.contains(className)) {
       element.classList.remove(className);
+    }
+  };
+
+  const setText = (element, text) => {
+    if (element && element.textContent !== text) {
+      element.textContent = text;
+    }
+  };
+
+  const syncSelectValue = () => {
+    const select = document.getElementById(SELECT_ID);
+    if (select && select.value !== currentTheme) {
+      select.value = currentTheme;
     }
   };
 
@@ -104,6 +125,8 @@
     syncSelectValue();
   };
 
+  /* ------------------------------ Header UI ------------------------------ */
+
   const buildOption = ({ label, value }) => {
     const option = document.createElement("option");
     option.value = value;
@@ -120,17 +143,35 @@
   };
 
   const updateHeaderInfo = () => {
-    const meta = document.getElementById(HEADER_META_ID);
-    const clock = document.getElementById(HEADER_CLOCK_ID);
+    setText(document.getElementById(HEADER_META_ID), `CNTH Themes | ${getThemeLabel()}`);
+    setText(document.getElementById(HEADER_CLOCK_ID), formatClock(new Date()));
+  };
 
-    if (meta) {
-      meta.textContent = `CNTH Themes | ${getThemeLabel()}`;
-    }
-
-    if (clock) {
-      clock.textContent = formatClock(new Date());
+  const stopClock = () => {
+    if (clockTimer) {
+      window.clearInterval(clockTimer);
+      clockTimer = null;
     }
   };
+
+  const startClock = () => {
+    if (clockTimer || document.hidden || !document.getElementById(HEADER_CLOCK_ID)) {
+      return;
+    }
+
+    updateHeaderInfo();
+    clockTimer = window.setInterval(updateHeaderInfo, 1000);
+  };
+
+  // The clock is pure decoration: pause it entirely while the tab is hidden
+  // so background iOffice tabs cost nothing on low-end machines.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopClock();
+    } else {
+      startClock();
+    }
+  });
 
   const installHeaderInfo = () => {
     const header = document.getElementById("header-top");
@@ -140,10 +181,7 @@
 
     if (currentTheme === THEMES.DEFAULT) {
       document.getElementById(HEADER_INFO_ID)?.remove();
-      if (clockTimer) {
-        window.clearInterval(clockTimer);
-        clockTimer = null;
-      }
+      stopClock();
       return;
     }
 
@@ -171,10 +209,7 @@
     }
 
     updateHeaderInfo();
-
-    if (!clockTimer) {
-      clockTimer = window.setInterval(updateHeaderInfo, 1000);
-    }
+    startClock();
   };
 
   const installThemeSwitcher = () => {
@@ -199,6 +234,8 @@
     select.addEventListener("change", () => {
       applyTheme(select.value);
       saveTheme(currentTheme);
+      updateHeaderInfo();
+      installHeaderInfo();
     });
 
     wrapper.append(label, select);
@@ -207,90 +244,20 @@
     host.insertBefore(wrapper, host.firstChild);
   };
 
+  /* --------------------------- Page enhancements ------------------------- */
+
   const fixFilterLayout = () => {
     document.querySelectorAll(".well .filter.pull-left").forEach((filter) => {
       filter.classList.remove("pull-left");
     });
   };
 
+  // Row states (unread/done/overdue), column styling and pills are handled
+  // entirely by CSS (nth-child / [is_read] / :has()). JS only tags matching
+  // tables once, so large grids cost nothing to keep enhanced.
   const enhanceTaskGrids = () => {
-    document.querySelectorAll("table.tree-unit-emp, table#dt_basic_test").forEach((table) => {
-      table.classList.add("vndevil-task-grid");
-
-      table.querySelectorAll("thead th").forEach((headerCell) => {
-        const sortIcon = headerCell.querySelector(".fa");
-        if (sortIcon) {
-          sortIcon.classList.add("vndevil-sort-icon");
-        }
-      });
-
-      table.querySelectorAll("tbody tr").forEach((row) => {
-        const cells = Array.from(row.children);
-        if (!cells.length) {
-          return;
-        }
-
-        row.classList.toggle("vndevil-grid-unread", row.getAttribute("is_read") === "0" || row.style.fontWeight === "bold");
-
-        const statusIcon = row.querySelector("#divStatus .fa");
-        row.classList.toggle("vndevil-grid-done", Boolean(statusIcon?.classList.contains("text-green")));
-        row.classList.toggle("vndevil-grid-overdue", Boolean(statusIcon?.classList.contains("text-red")));
-
-        cells.forEach((cell, index) => {
-          cell.style.removeProperty("color");
-          cell.classList.remove(
-            "vndevil-grid-flag",
-            "vndevil-grid-leader",
-            "vndevil-grid-date",
-            "vndevil-grid-owner",
-            "vndevil-grid-task",
-            "vndevil-grid-role",
-            "vndevil-grid-status",
-            "vndevil-grid-review",
-            "vndevil-grid-actions"
-          );
-
-          if (index === 0) {
-            cell.classList.add("vndevil-grid-flag");
-          } else if (index === 1) {
-            cell.classList.add("vndevil-grid-leader");
-          } else if (index === 2 || index === 3) {
-            cell.classList.add("vndevil-grid-date");
-          } else if (index === 4) {
-            cell.classList.add("vndevil-grid-owner");
-          } else if (index === 5) {
-            cell.classList.add("vndevil-grid-task");
-          } else if (index === 7) {
-            cell.classList.add("vndevil-grid-role");
-          } else if (index === 8) {
-            cell.classList.add("vndevil-grid-status");
-          } else if (index === 9) {
-            cell.classList.add("vndevil-grid-review");
-          } else if (index === 10) {
-            cell.classList.add("vndevil-grid-actions");
-          }
-        });
-
-        const role = row.querySelector("#divVaitro");
-        if (role) {
-          role.classList.add("vndevil-grid-role-pill");
-        }
-
-        const review = row.querySelector("#divLanhDaoDanhGia");
-        if (review) {
-          review.classList.add("vndevil-grid-review-text");
-        }
-
-        const statusWrap = row.querySelector("#divStatus");
-        if (statusWrap) {
-          statusWrap.classList.add("vndevil-grid-status-wrap");
-        }
-
-        const remindButton = row.querySelector(".btn-info.btn-xs.info");
-        if (remindButton) {
-          remindButton.classList.add("vndevil-grid-remind-btn");
-        }
-      });
+    document.querySelectorAll(GRID_TABLE_SELECTOR).forEach((table) => {
+      setClass(table, GRID_MARKER_CLASS, true);
     });
   };
 
@@ -303,7 +270,8 @@
     nav.dataset[MINIFIED_MENU_HOVER_BOUND] = "1";
     const closeTimers = new WeakMap();
 
-    const getMenuItem = (target) => target.closest("#left-panel.custom nav > ul > li");
+    const getMenuItem = (target) =>
+      target instanceof Element ? target.closest("#left-panel.custom nav > ul > li") : null;
 
     const openItem = (item) => {
       const timer = closeTimers.get(item);
@@ -316,7 +284,7 @@
           openMenu.classList.remove(MINIFIED_MENU_OPEN_CLASS);
         }
       });
-      item.classList.add(MINIFIED_MENU_OPEN_CLASS);
+      setClass(item, MINIFIED_MENU_OPEN_CLASS, true);
     };
 
     const scheduleCloseItem = (item) => {
@@ -350,26 +318,52 @@
     });
   };
 
+  /* ------------------------------- Refresh ------------------------------- */
+
   const refresh = () => {
     applyTheme(currentTheme);
     installThemeSwitcher();
     installHeaderInfo();
     installMinifiedMenuHover();
-
     fixFilterLayout();
     enhanceTaskGrids();
   };
 
+  // Coalesce refreshes and run them when the browser is idle. Enhancements
+  // are cosmetic, so trading a little latency for zero jank is the right
+  // call on weak hardware (dataTables redraws fire hundreds of mutations).
   const scheduleRefresh = () => {
-    if (scheduled) {
+    if (refreshQueued) {
       return;
     }
 
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
+    refreshQueued = true;
+    const run = () => {
+      refreshQueued = false;
       refresh();
-    });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 300 });
+    } else {
+      window.setTimeout(run, 120);
+    }
+  };
+
+  const isOwnMutation = (record) => {
+    const node = record.target;
+    const element = node instanceof Element ? node : node.parentElement;
+    return Boolean(element && element.closest(OWN_ID_SELECTOR));
+  };
+
+  // Ignore mutation batches produced by the extension itself (e.g. the
+  // one-second clock tick). Large batches are always from the host page,
+  // so skip the per-record scan for them.
+  const shouldReactTo = (records) => {
+    if (records.length > 25) {
+      return true;
+    }
+    return records.some((record) => !isOwnMutation(record));
   };
 
   refresh();
@@ -378,10 +372,31 @@
     document.addEventListener("DOMContentLoaded", refresh, { once: true });
   }
 
-  new MutationObserver(scheduleRefresh).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
+  // Structure observer: childList only. Our own enhancements only change
+  // class attributes, so they can never re-trigger this observer.
+  new MutationObserver((records) => {
+    if (shouldReactTo(records)) {
+      scheduleRefresh();
+    }
+  }).observe(document.documentElement, {
     childList: true,
     subtree: true
   });
+
+  // Theme-class guard: watches only <html>/<body> class attributes so the
+  // skin survives the host app rewriting className. applyTheme() uses
+  // guarded writes, so this settles immediately instead of looping.
+  const classGuard = new MutationObserver(() => applyTheme());
+  const guardThemeClasses = () => {
+    classGuard.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (document.body) {
+      classGuard.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
+  };
+
+  if (document.body) {
+    guardThemeClasses();
+  } else {
+    document.addEventListener("DOMContentLoaded", guardThemeClasses, { once: true });
+  }
 })();
