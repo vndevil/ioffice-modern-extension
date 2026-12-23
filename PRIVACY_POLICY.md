@@ -1,6 +1,6 @@
 # Privacy Policy for iOffice CNTH Themes
 
-Last updated: 2026-04-24
+Last updated: 2026-12-23
 
 `iOffice CNTH Themes` only changes the visual appearance of pages on `https://ioffice.div.gov.vn/*`.
 
@@ -33,4 +33,4 @@ If the extension’s behavior changes in the future, this privacy policy will be
 
 ## Contact
 
-Contact email: `[YOUR_CONTACT_EMAIL]`
+Contact email: vndevil@gmail.com
